@@ -13,7 +13,7 @@ import com.coolerpromc.moresponge.block.custom.WetWaterSpongeBlock;
 import com.coolerpromc.moresponge.platform.Services;
 import com.coolerpromc.moresponge.platform.util.RegistryHandler;
 import net.minecraft.world.item.BlockItem;
-import net.minecraft.world.item.DyeColor;
+import net.minecraft.world.level.material.MapColor;
 import net.minecraft.world.level.block.Block;
 import net.minecraft.world.level.block.Blocks;
 import net.minecraft.world.level.block.state.BlockBehaviour;
@@ -105,7 +105,7 @@ public class MSBlocks {
         HOT_COMPRESSED_LAVA_SPONGE_4X = registerBlock("hot_compressed_lava_sponge_4x", p -> new HotLavaSpongeBlock(p, COMPRESSED_LAVA_SPONGE_4X), BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE));
         HOT_COMPRESSED_LAVA_SPONGE_5X = registerBlock("hot_compressed_lava_sponge_5x", p -> new HotLavaSpongeBlock(p, COMPRESSED_LAVA_SPONGE_5X), BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE));
 
-        FREEZER = registerBlock("freezer", FreezerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(DyeColor.LIGHT_BLUE));
+        FREEZER = registerBlock("freezer", FreezerBlock::new, BlockBehaviour.Properties.ofFullCopy(Blocks.FURNACE).mapColor(MapColor.COLOR_LIGHT_BLUE));
 
         SNOW_SPONGE = registerBlock("snow_sponge", p -> new SnowSpongeBlock(p, 7, 125, () -> FROZEN_SNOW_SPONGE), BlockBehaviour.Properties.ofFullCopy(Blocks.SPONGE));
         FROZEN_SNOW_SPONGE = registerBlock("frozen_snow_sponge", p -> new FrozenSnowSpongeBlock(p, SNOW_SPONGE), BlockBehaviour.Properties.ofFullCopy(Blocks.SNOW_BLOCK));

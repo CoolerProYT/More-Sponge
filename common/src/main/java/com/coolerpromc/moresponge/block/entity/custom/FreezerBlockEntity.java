@@ -214,7 +214,7 @@ public class FreezerBlockEntity extends BlockEntity implements MenuProvider, Rec
                 blockEntity.cookingTimer = 0;
             }
         } else if (blockEntity.cookingTimer > 0) {
-            blockEntity.cookingTimer = Mth.clamp(blockEntity.cookingTimer - 2, 0, blockEntity.cookingTotalTime);
+            blockEntity.cookingTimer = Math.clamp(blockEntity.cookingTimer - 2, 0, blockEntity.cookingTotalTime);
         }
 
         if (wasLit != isLit) {

@@ -1,15 +1,15 @@
 package com.coolerpromc.moresponge;
 
-import com.coolerpromc.moresponge.entity.MSEntities;
 import com.coolerpromc.moresponge.entity.renderer.SpongeTraderRenderer;
-import com.coolerpromc.moresponge.screen.MSMenus;
 import com.coolerpromc.moresponge.screen.custom.FreezerScreen;
 import net.neoforged.api.distmarker.Dist;
 import net.neoforged.bus.api.IEventBus;
 import net.neoforged.fml.common.Mod;
-import net.neoforged.neoforge.client.event.EntityRenderersEvent;
 import net.neoforged.neoforge.client.event.RecipesReceivedEvent;
-import net.neoforged.neoforge.client.event.RegisterMenuScreensEvent;
+import com.coolerpromc.moresponge.screen.custom.FreezerMenu;
+import net.minecraft.client.core.registries.ClientRegistries;
+import net.minecraft.client.gui.screens.MenuScreens;
+import net.neoforged.neoforge.registries.RegisterEvent;
 import net.neoforged.neoforge.common.NeoForge;
 
 @Mod(value = Constants.MODID, dist = Dist.CLIENT)
@@ -17,23 +17,22 @@ public class NeoForgeMoreSpongeClient {
     public NeoForgeMoreSpongeClient(IEventBus eventBus) {
         MoreSpongeClient.init();
 
-        eventBus.addListener(this::onRegisterMenuScreens);
-        eventBus.addListener(this::onRegisterEntityRenderers);
+        eventBus.addListener(this::onRegister);
         NeoForge.EVENT_BUS.addListener(this::onRecipesReceived);
-    }
-
-    public void onRegisterMenuScreens(RegisterMenuScreensEvent event) {
-        event.register(MSMenus.FREEZER.get(), FreezerScreen::new);
     }
 
     public void onRecipesReceived(RecipesReceivedEvent event) {
         MoreSpongeClient.syncedRecipes = event.getRecipeMap();
     }
 
-    public void onRegisterEntityRenderers(EntityRenderersEvent.RegisterRenderers event) {
-        event.registerEntityRenderer(MSEntities.WATER_SPONGE_TRADER.get(), SpongeTraderRenderer::new);
-        event.registerEntityRenderer(MSEntities.LAVA_SPONGE_TRADER.get(), SpongeTraderRenderer::new);
-        event.registerEntityRenderer(MSEntities.FIRE_SPONGE_TRADER.get(), SpongeTraderRenderer::new);
-        event.registerEntityRenderer(MSEntities.SNOW_SPONGE_TRADER.get(), SpongeTraderRenderer::new);
+    public void onRegister(RegisterEvent event) {
+        event.register(ClientRegistries.MENU_SCREEN, helper -> helper.register(Constants.id("freezer"),
+                (MenuScreens.ScreenConstructor<FreezerMenu, FreezerScreen>) FreezerScreen::new));
+
+        event.register(ClientRegistries.ENTITY_RENDERER, helper -> {
+            for (String id : new String[]{"water_sponge_trader", "lava_sponge_trader", "fire_sponge_trader", "snow_sponge_trader"}) {
+                helper.register(Constants.id(id), SpongeTraderRenderer.provider());
+            }
+        });
     }
 }

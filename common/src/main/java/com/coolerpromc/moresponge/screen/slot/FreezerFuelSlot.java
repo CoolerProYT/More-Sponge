@@ -10,7 +10,7 @@ public class FreezerFuelSlot extends Slot {
     private final int slotIndex;
 
     public FreezerFuelSlot(FreezerMenu menu, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.FUEL);
         this.menu = menu;
         this.slotIndex = slot;
     }

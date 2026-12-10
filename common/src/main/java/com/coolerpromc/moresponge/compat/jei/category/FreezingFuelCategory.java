@@ -16,7 +16,7 @@ import mezz.jei.api.recipe.types.IRecipeType;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphicsExtractor;
-import net.minecraft.client.renderer.RenderPipelines;
+import net.minecraft.client.gui.GuiPipeline;
 import net.minecraft.network.chat.Component;
 
 import java.text.NumberFormat;
@@ -98,7 +98,7 @@ public class FreezingFuelCategory extends AbstractRecipeCategory<FreezerFuelReci
             poseStack.pushMatrix();
             poseStack.translate(8 + xOffset, 8 + yOffset);
             poseStack.scale(0.5f, 0.5f);
-            guiGraphics.blitSprite(RenderPipelines.GUI_TEXTURED, Constants.id("container/freezer/flame"), 0, 0, 14, 14);
+            guiGraphics.blitSprite(GuiPipeline.TEXTURED, Constants.id("container/freezer/flame"), 0, 0, 14, 14);
             poseStack.popMatrix();
         }
     }

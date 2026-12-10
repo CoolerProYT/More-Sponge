@@ -8,7 +8,7 @@ public class FreezerInputSlot extends Slot {
     private final int slotIndex;
 
     public FreezerInputSlot(Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.INPUT);
         this.slotIndex = slot;
     }
 

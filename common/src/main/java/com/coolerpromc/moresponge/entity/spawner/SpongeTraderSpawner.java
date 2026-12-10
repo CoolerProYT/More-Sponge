@@ -58,7 +58,7 @@ public class SpongeTraderSpawner implements CustomSpawner {
                 if (spawnDelay <= 0) {
                     data.setSpawnDelay(DEFAULT_SPAWN_DELAY);
                     int chanceToSpawn = data.spawnChance();
-                    int newSpawnChance = Mth.clamp(chanceToSpawn + SPAWN_CHANCE_INCREASE, MIN_SPAWN_CHANCE, MAX_SPAWN_CHANCE);
+                    int newSpawnChance = Math.clamp(chanceToSpawn + SPAWN_CHANCE_INCREASE, MIN_SPAWN_CHANCE, MAX_SPAWN_CHANCE);
                     data.setSpawnChance(newSpawnChance);
                     if (this.random.nextInt(100) <= chanceToSpawn) {
                         if (this.spawn(level)) {

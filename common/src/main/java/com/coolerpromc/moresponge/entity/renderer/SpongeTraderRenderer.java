@@ -24,6 +24,10 @@ public class SpongeTraderRenderer extends MobRenderer<SpongeTrader, SpongeTrader
         this.addLayer(new CrossedArmsItemLayer<>(this));
     }
 
+    public static EntityRendererProvider<SpongeTrader> provider() {
+        return context -> new SpongeTraderRenderer(context);
+    }
+
     @Override
     public Identifier getTextureLocation(SpongeTraderRenderState villagerRenderState) {
         SpongeTrader.Type traderType = villagerRenderState.traderType;

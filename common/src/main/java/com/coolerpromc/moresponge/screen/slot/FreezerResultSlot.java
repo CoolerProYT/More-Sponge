@@ -13,7 +13,7 @@ public class FreezerResultSlot extends Slot {
     private final FreezerBlockEntity blockEntity;
 
     public FreezerResultSlot(Player player, FreezerBlockEntity blockEntity, Container container, int slot, int x, int y) {
-        super(container, slot, x, y);
+        super(container, slot, x, y, Slot.Section.RESULT);
         this.player = player;
         this.blockEntity = blockEntity;
     }

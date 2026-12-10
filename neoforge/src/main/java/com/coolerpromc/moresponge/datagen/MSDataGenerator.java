@@ -18,12 +18,12 @@ public class MSDataGenerator {
     public static void gatherData(GatherDataEvent.Client event) {
         event.createProvider(MSModelProvider::new);
         event.createProvider(MSLanguageProvider::new);
-        event.createReloadableRegistryObjects(new RegistrySetBuilder()
+        event.getDefaultPackGenerator().createReloadableRegistryObjects(new RegistrySetBuilder()
                 .add(Registries.LOOT_TABLE, new MSLootTableProvider())
                 .add(RecipeProvider.asBootstrap(MSRecipeProvider::new)),
             Set.of("minecraft", Constants.MODID)
         );
-        event.createWorldRegistryObjects(new RegistrySetBuilder()
+        event.getDefaultPackGenerator().createWorldRegistryObjects(new RegistrySetBuilder()
                 .add(Registries.VILLAGER_TRADE, MSVillagerTrades::bootstrap)
                 .add(Registries.TRADE_SET, MSTradeSets::bootstrap),
             Set.of("minecraft", Constants.MODID)
