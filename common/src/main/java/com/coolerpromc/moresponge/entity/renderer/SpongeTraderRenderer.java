@@ -5,6 +5,7 @@ import com.coolerpromc.moresponge.entity.custom.SpongeTrader;
 import com.coolerpromc.moresponge.entity.model.SpongeTraderModel;
 import com.coolerpromc.moresponge.entity.renderer.state.SpongeTraderRenderState;
 import net.minecraft.client.model.geom.ModelLayers;
+import net.minecraft.client.renderer.entity.EntityRenderer;
 import net.minecraft.client.renderer.entity.EntityRendererProvider;
 import net.minecraft.client.renderer.entity.MobRenderer;
 import net.minecraft.client.renderer.entity.layers.CrossedArmsItemLayer;
@@ -25,7 +26,13 @@ public class SpongeTraderRenderer extends MobRenderer<SpongeTrader, SpongeTrader
     }
 
     public static EntityRendererProvider<SpongeTrader> provider() {
-        return context -> new SpongeTraderRenderer(context);
+        // Not a lambda: a non-capturing lambda is one shared instance, and the client registry rejects duplicate values.
+        return new EntityRendererProvider<SpongeTrader>() {
+            @Override
+            public EntityRenderer<SpongeTrader, ?> create(Context context) {
+                return new SpongeTraderRenderer(context);
+            }
+        };
     }
 
     @Override
